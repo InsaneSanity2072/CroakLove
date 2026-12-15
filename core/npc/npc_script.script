@@ -1,0 +1,1 @@
+go.property("npc_id", hash("npc1"))

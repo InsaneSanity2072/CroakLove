@@ -1,1 +1,6 @@
-	touch
+
+6Up
+ Left
+2Down
+	#Right
+$interact	touch

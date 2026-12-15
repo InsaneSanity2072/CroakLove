@@ -1,0 +1,71 @@
+script: "/core/gui/dialog.gui_script"
+fonts {
+  name: "default"
+  font: "/builtins/fonts/default.font"
+}
+fonts {
+  name: "rufont"
+  font: "/core/gui/rufont.font"
+}
+textures {
+  name: "main_close"
+  texture: "/art/closeups/main_close.atlas"
+}
+textures {
+  name: "npc_close"
+  texture: "/art/closeups/npc_close.atlas"
+}
+nodes {
+  position {
+    x: 480.0
+    y: 120.0
+  }
+  size {
+    x: 600.0
+    y: 200.0
+  }
+  color {
+    x: 0.2
+    y: 0.2
+    z: 0.2
+  }
+  type: TYPE_BOX
+  id: "box"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: -300.0
+  }
+  rotation {
+    z: 180.0
+  }
+  scale {
+    x: -0.5
+    y: -0.5
+    z: -0.5
+  }
+  type: TYPE_BOX
+  texture: "main_close/i-love-soyjaks-v0-rf8l3bwp7uxg1"
+  id: "player_close"
+  parent: "box"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 360.0
+  }
+  scale {
+    x: 0.3
+    y: 0.3
+  }
+  type: TYPE_BOX
+  texture: "npc_close/npc1_dialog"
+  id: "npc_close"
+  parent: "box"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

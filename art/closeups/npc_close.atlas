@@ -1,0 +1,7 @@
+images {
+  image: "/art/closeups/npc1_dialog.jpg"
+}
+images {
+  image: "/art/closeups/npc2_dialog.png"
+}
+extrude_borders: 2

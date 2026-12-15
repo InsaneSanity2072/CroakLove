@@ -1,0 +1,46 @@
+function init(self)
+
+	self.box = gui.get_node("box")
+	self.player = gui.get_node("player_close")
+	self.npc = gui.get_node("npc_close")
+	
+	self.text = gui.new_text_node(vmath.vector3(), "")
+	
+	gui.set_parent(self.text, self.box)
+	gui.set_font(self.text, "rufont")
+	gui.set_size(self.text, vmath.vector3(600, 200, 0))
+	gui.set_line_break(self.text, true)
+	gui.set_enabled(self.box, false)
+end
+
+function on_message(self, message_id, message, sender)
+
+	if message_id == hash("set_dialog") then
+
+		gui.set_text(self.text, message.text)
+
+		gui.set_enabled(self.box, message.visible)
+		gui.set_enabled(self.player, message.talking)
+		gui.set_enabled(self.npc, message.talking)
+
+		if message.talking then
+
+			gui.play_flipbook(self.npc, message.portrait)
+
+			local bright = vmath.vector4(1, 1, 1, 1)
+			local dim = vmath.vector4(0.5, 0.5, 0.5, 0.5)
+
+			if message.speaker == "player" then
+				gui.set_color(self.player, bright)
+			else
+				gui.set_color(self.player, dim)
+			end
+			
+			if message.speaker == "npc" then
+				gui.set_color(self.npc, bright)
+			else
+				gui.set_color(self.npc, dim)
+			end
+		end
+	end
+end

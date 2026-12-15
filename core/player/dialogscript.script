@@ -1,0 +1,93 @@
+local data = require "core.npc.NpcData"
+
+function init(self)
+	self.nearby = {}
+	self.line = 0
+end
+
+local function refresh(self)
+	local npc = self.nearby[self.target]
+	local row = nil
+	if npc then
+		row = npc.lines[self.line]
+	end
+	local text = "[E] Поговорить"
+	
+	if row then
+		local name
+		if row.speaker == "player" then
+			name = "Ты"
+		else
+			name = npc.name
+		end
+		local hint 
+		if self.line == #npc.lines then
+			hint = "[E] Закрыть"
+		else
+			hint = "[E] Дальше"
+		end
+		text = name .. ": " .. row.text .. "\n" .. hint
+	end
+	
+	go.set("#char_main", "stop", row ~= nil)
+
+	local visible = false
+	local talking = false
+	local portrait
+	local speaker
+
+	if npc then
+		visible = true
+		portrait = npc.portrait
+	end
+	if row then
+		talking = true
+		speaker = row.speaker
+	end
+	
+	msg.post("#dialog", "set_dialog", {
+		visible = visible,
+		talking = talking,
+		text = text,
+		portrait = portrait,
+		speaker = speaker
+	})
+end
+
+
+function on_message(self, message_id, message)
+	if message_id ~= hash("trigger_response")
+	or message.other_group ~= hash("interact_zone") then
+		return
+	end
+
+	if message.enter then
+		local url = msg.url(nil, message.other_id, "npc")
+		local npcid = go.get(url, "npc_id")
+		local npc_data = data[npcid]
+		self.nearby[message.other_id] = npc_data
+	else
+		self.nearby[message.other_id] = nil
+	end
+
+	if not self.nearby[self.target] then
+		self.target = next(self.nearby)
+		self.line = 0
+
+		refresh(self)
+	end
+end
+
+
+function on_input(self, id, action)
+	if id == hash("interact")
+	and action.pressed
+	and self.target then
+		self.line = self.line + 1
+		if self.line > #self.nearby[self.target].lines then
+			self.line = 0
+		end
+		refresh(self)
+		return true
+	end
+end
