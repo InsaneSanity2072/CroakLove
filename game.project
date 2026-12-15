@@ -1,5 +1,5 @@
 [bootstrap]
-main_collection = /main/main.collectionc
+main_collection = /main/baseLocation.collectionc
 
 [script]
 shared_state = 1
@@ -21,6 +21,7 @@ scale_mode = stretch
 
 [project]
 title = Croak Love
+version = Pre-Alpha1
 
 [graphics]
 default_texture_min_filter = nearest

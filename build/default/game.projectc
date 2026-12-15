@@ -13,7 +13,7 @@ version_code = 1
 vkquality_database = /builtins/manifests/android/vkqualitydata.vkq
 
 [bootstrap]
-main_collection = /main/main.collectionc
+main_collection = /main/baseLocation.collectionc
 render = /builtins/render/default.renderc
 
 [box2d]
@@ -193,7 +193,7 @@ compress_archive = 1
 dependencies_metadata = 0
 minimum_log_level = 1
 title = Croak Love
-version = 1.0
+version = Pre-Alpha1
 write_log = 0
 write_log_file = 0
 
