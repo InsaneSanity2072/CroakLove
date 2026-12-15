@@ -1,0 +1,10 @@
+name: "player"
+instances {
+  id: "player"
+  prototype: "/core/player/player.go"
+}
+instances {
+  id: "camera"
+  prototype: "/core/player/camera.go"
+}
+scale_along_z: 0
