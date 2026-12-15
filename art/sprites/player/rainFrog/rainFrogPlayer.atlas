@@ -1,0 +1,13 @@
+images {
+  image: "/art/sprites/player/rainFrog/rainFrogLeft.png"
+}
+images {
+  image: "/art/sprites/player/rainFrog/rainFrogRight.png"
+}
+images {
+  image: "/art/sprites/player/rainFrog/rainFrogFront.png"
+}
+images {
+  image: "/art/sprites/player/rainFrog/rainFrogBack.png"
+}
+extrude_borders: 2
