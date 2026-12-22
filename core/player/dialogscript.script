@@ -1,15 +1,21 @@
 local data = require "core.npc.NpcData"
-
+local CHOICE_KEYS = {
+	[hash("choice_1")] = 1,
+	[hash("choice_2")] = 2,
+	[hash("choice_3")] = 3
+}
 function init(self)
 	self.nearby = {}
 	self.line = 0
+	self.node = "startDi"
+	self.ischoosing = false
 end
 
 local function refresh(self)
 	local npc = self.nearby[self.target]
 	local row = nil
 	if npc then
-		row = npc.lines[self.line]
+		row = npc.dialog[self.node].lines[self.line]
 	end
 	local text = "[E] Поговорить"
 	
@@ -21,7 +27,7 @@ local function refresh(self)
 			name = npc.name
 		end
 		local hint 
-		if self.line == #npc.lines then
+		if self.line == #npc.dialog[self.node].lines and not npc.dialog[self.node].choices then
 			hint = "[E] Закрыть"
 		else
 			hint = "[E] Дальше"
@@ -43,6 +49,15 @@ local function refresh(self)
 	if row then
 		talking = true
 		speaker = row.speaker
+		if self.ischoosing then
+			text = ""
+			speaker = "player"
+			for i, choice in ipairs(npc.dialog[self.node].choices) do
+				text = text .. i .. ". " .. choice.text .. "\n"
+			end
+			hint = "[1-3] Ответить"
+			text = text .. hint
+		end
 	end
 	
 	msg.post("#dialog", "set_dialog", {
@@ -83,10 +98,29 @@ function on_input(self, id, action)
 	if id == hash("interact")
 	and action.pressed
 	and self.target then
-		self.line = self.line + 1
-		if self.line > #self.nearby[self.target].lines then
-			self.line = 0
+		if self.ischoosing then
+			return true
 		end
+		local cur_node = self.nearby[self.target].dialog[self.node]
+		if self.line < #cur_node.lines then
+			self.line = self.line + 1
+		elseif cur_node.choices then
+			self.ischoosing = true
+		else
+			self.line = 0
+			self.node = "startDi"
+			self.ischoosing = false
+		end
+		refresh(self)
+		return true
+	end
+	if CHOICE_KEYS[id] ~= nil 
+	and action.pressed 
+	and self.ischoosing
+	and #self.nearby[self.target].dialog[self.node].choices >= CHOICE_KEYS[id] then
+		self.node = self.nearby[self.target].dialog[self.node].choices[CHOICE_KEYS[id]].next
+		self.line = 1
+		self.ischoosing = false
 		refresh(self)
 		return true
 	end

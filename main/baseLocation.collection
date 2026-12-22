@@ -1,4 +1,18 @@
 name: "main"
+instances {
+  id: "npc"
+  prototype: "/core/npc/npc.go"
+  position {
+    x: 207.0
+    y: 152.0
+    z: 1.0
+  }
+  scale3 {
+    x: 0.981887
+    y: 0.981887
+    z: 0.981887
+  }
+}
 collection_instances {
   id: "player"
   collection: "/core/player/player.collection"
@@ -15,6 +29,7 @@ collection_instances {
 scale_along_z: 0
 embedded_instances {
   id: "map"
+  children: "npc"
   data: "components {\n"
   "  id: \"forest\"\n"
   "  component: \"/art/tilemaps/forest.tilemap\"\n"
