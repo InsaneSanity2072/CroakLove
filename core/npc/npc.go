@@ -5,17 +5,13 @@ components {
 embedded_components {
   id: "sprite"
   type: "sprite"
-  data: "default_animation: \"\\320\\241\\320\\275\\320\\270\\320\\274\\320\\276\\320\\272 \\321\\215\\320\\272\\321\\200\\320\\260\\320\\275\\320\\260 2026-12-06 004029\"\n"
+  data: "default_animation: \"npcFrogGreen\"\n"
   "material: \"/builtins/materials/sprite.material\"\n"
   "textures {\n"
   "  sampler: \"texture_sampler\"\n"
   "  texture: \"/art/chibis/npc.atlas\"\n"
   "}\n"
   ""
-  scale {
-    x: 0.1
-    y: 0.1
-  }
 }
 embedded_components {
   id: "collisionobject"

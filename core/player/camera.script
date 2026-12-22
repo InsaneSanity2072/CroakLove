@@ -1,0 +1,15 @@
+local xCorrection = 8
+
+function init(self)
+	local playerPos = go.get_position(PLAYER_URL)
+	playerPos.x = playerPos.x - xCorrection
+	go.set_position(playerPos)
+	self.pos = playerPos
+end
+
+function update(self, dt)
+	local playerPos = go.get_position(PLAYER_URL)
+	self.pos.y = playerPos.y
+	self.pos.x = playerPos.x
+	go.set_position(self.pos)
+end

@@ -1,3 +1,7 @@
+components {
+  id: "camera1"
+  component: "/core/player/camera.script"
+}
 embedded_components {
   id: "camera"
   type: "camera"

@@ -1,4 +1,22 @@
 name: "main"
+instances {
+  id: "npc"
+  prototype: "/core/npc/npc.go"
+  position {
+    x: 396.0
+    y: 165.0
+    z: 0.05
+  }
+}
+instances {
+  id: "npc2"
+  prototype: "/core/npc/npc2.go"
+  position {
+    x: 151.0
+    y: 115.0
+    z: 0.05
+  }
+}
 collection_instances {
   id: "player"
   collection: "/core/player/player.collection"
@@ -6,10 +24,6 @@ collection_instances {
     x: 273.11407
     y: 173.97717
     z: 0.05
-  }
-  scale3 {
-    x: 0.25
-    y: 0.25
   }
 }
 scale_along_z: 0

@@ -1,4 +1,7 @@
 images {
-  image: "/art/chibis/\320\241\320\275\320\270\320\274\320\276\320\272 \321\215\320\272\321\200\320\260\320\275\320\260 2026-12-06 004029.png"
+  image: "/art/chibis/npcFrogGreen.png"
+}
+images {
+  image: "/art/chibis/npcFrogPurple.png"
 }
 extrude_borders: 2

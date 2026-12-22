@@ -4,8 +4,8 @@ return
 	msg_contact_point_response = hash("contact_point_response"),
 	msg_trigger_response = hash "trigger_response",
 	msg_collision_response = hash "collision_response",
-	cg_obstacle = hash "obstacle",
-	cg_trap = hash "trap",
+	cg_wall = hash "wall",
+	cg_bush = hash "bush",
 	cg_player = hash "player",
 	cg_trap_trigger = hash "trapTrigger",
 	
