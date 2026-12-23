@@ -17,20 +17,20 @@ local function refresh(self)
 	if npc then
 		row = npc.dialog[self.node].lines[self.line]
 	end
-	local text = "[E] Поговорить"
+	local text = "[E] Talk"
 	
 	if row then
 		local name
 		if row.speaker == "player" then
-			name = "Ты"
+			name = "You"
 		else
 			name = npc.name
 		end
 		local hint 
 		if self.line == #npc.dialog[self.node].lines and not npc.dialog[self.node].choices then
-			hint = "[E] Закрыть"
+			hint = "[E] Close"
 		else
-			hint = "[E] Дальше"
+			hint = "[E] Next"
 		end
 		text = name .. ": " .. row.text .. "\n" .. hint
 	end

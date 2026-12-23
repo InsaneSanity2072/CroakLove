@@ -1,7 +1,7 @@
 images {
-  image: "/art/closeups/npc1_dialog.jpg"
+  image: "/art/closeups/dialogFrogGreen.png"
 }
 images {
-  image: "/art/closeups/npc2_dialog.png"
+  image: "/art/closeups/dialogFrogPurple.png"
 }
 extrude_borders: 2

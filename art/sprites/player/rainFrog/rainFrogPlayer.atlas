@@ -1,13 +1,57 @@
-images {
-  image: "/art/sprites/player/rainFrog/rainFrogLeft.png"
+animations {
+  id: "IDLE_Front"
+  images {
+    image: "/art/sprites/player/rainFrog/rainFrogFront.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
 }
-images {
-  image: "/art/sprites/player/rainFrog/rainFrogRight.png"
+animations {
+  id: "WALK_Front"
+  images {
+    image: "/art/sprites/player/rainFrog/rainFrogFront.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
 }
-images {
-  image: "/art/sprites/player/rainFrog/rainFrogFront.png"
+animations {
+  id: "IDLE_Left"
+  images {
+    image: "/art/sprites/player/rainFrog/rainFrogLeft.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
 }
-images {
-  image: "/art/sprites/player/rainFrog/rainFrogBack.png"
+animations {
+  id: "WALK_Left"
+  images {
+    image: "/art/sprites/player/rainFrog/rainFrogLeft.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "IDLE_Right"
+  images {
+    image: "/art/sprites/player/rainFrog/rainFrogRight.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "WALK_Right"
+  images {
+    image: "/art/sprites/player/rainFrog/rainFrogRight.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "IDLE_Back"
+  images {
+    image: "/art/sprites/player/rainFrog/rainFrogBack.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "WALK_Back"
+  images {
+    image: "/art/sprites/player/rainFrog/rainFrogBack.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
 }
 extrude_borders: 2

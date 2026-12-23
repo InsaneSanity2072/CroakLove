@@ -21,10 +21,6 @@ collection_instances {
     y: 173.97717
     z: 0.05
   }
-  scale3 {
-    x: 0.25
-    y: 0.25
-  }
 }
 scale_along_z: 0
 embedded_instances {
