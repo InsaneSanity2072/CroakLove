@@ -7,10 +7,20 @@ instances {
     y: 152.0
     z: 1.0
   }
-  scale3 {
-    x: 0.981887
-    y: 0.981887
-    z: 0.981887
+}
+instances {
+  id: "npc2"
+  prototype: "/core/npc/npc2.go"
+  position {
+    x: 415.88608
+    y: 195.486
+    z: 1.0
+  }
+  rotation {
+    x: -0.013355543
+    y: 0.016686056
+    z: 2.2290226E-4
+    w: 0.99977154
   }
 }
 collection_instances {

@@ -55,7 +55,7 @@ local function refresh(self)
 			for i, choice in ipairs(npc.dialog[self.node].choices) do
 				text = text .. i .. ". " .. choice.text .. "\n"
 			end
-			hint = "[1-3] Ответить"
+			hint = "[1-3] Answer"
 			text = text .. hint
 		end
 	end

@@ -3,40 +3,37 @@ local M = {}
 M.npc1 = {
 	startDi = {
 		lines = {
-			{speaker = "player", text = "Сколько с меня?"},
-			{speaker = "npc", text = "67 центов"},
-			{speaker = "player", text = "А за бензин?"},
-			{speaker = "npc", text = "Вас там поди тоже дождями залило"},
-			{speaker = "player", text = "Там, по твоему, это где?"},
-			{speaker = "npc", text = "Ну, судя по номерам, так вы из Далоса"},
+			{speaker = "npc", text = "Hi there!"},
+			{speaker = "npc", text = "My name is Green Frog."},
+			{speaker = "npc", text = "The weather is nice, isn't it?"},
 		},
 		choices = {
-			{text = "Да, все так же, льет не прекращая", next = "friendly"},
-			{text = "Я из России", next = "confused"},
-			{text = "А твое какое дело, дружок?", next = "angry"}
+			{text = "Yeah, it sure is!", next = "friendly"},
+			{text = "I don't know...", next = "confused"},
+			{text = "Can we talk about something else?", next = "angry"}
 		}
 	},
 	friendly = {
 		lines = {
-				{speaker = "npc", text = "Ну удачи вам тогда справится"}
+				{speaker = "npc", text = "Let's have a walk!"}
 		}
 	},
 	confused = {
 		lines = {
-			{speaker = "npc", text = "А машина?"}
+			{speaker = "npc", text = "Oh, well, maybe not then."}
 		}
 	},
 	angry = {
 		lines = {
-			{speaker = "npc", text = "Да яж просто спросил"}
+			{speaker = "npc", text = "...yeah, sure, but not now."}
 		},
 	},
 }
 M.npc2 = {
 	startDi = {
 		lines = {
-			{speaker = "npc", text = "я однажды торт"},
-			{speaker = "player", text = "=добра и позитива="}
+			{speaker = "npc", text = "Hi there!"},
+			{speaker = "player", text = "Hi!"}
 		}
 	}
 }
