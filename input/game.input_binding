@@ -1,4 +1,16 @@
 key_trigger {
+  input: KEY_1
+  action: "choice_1"
+}
+key_trigger {
+  input: KEY_2
+  action: "choice_2"
+}
+key_trigger {
+  input: KEY_3
+  action: "choice_3"
+}
+key_trigger {
   input: KEY_W
   action: "Up"
 }
