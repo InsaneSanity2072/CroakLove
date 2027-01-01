@@ -1,0 +1,22 @@
+name: "main"
+scale_along_z: 0
+embedded_instances {
+  id: "proxy"
+  data: "components {\n"
+  "  id: \"loader\"\n"
+  "  component: \"/main/loader.script\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"startMenu\"\n"
+  "  type: \"collectionproxy\"\n"
+  "  data: \"collection: \\\"/main/startMenu.collection\\\"\\n"
+  "\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"baseLevel\"\n"
+  "  type: \"collectionproxy\"\n"
+  "  data: \"collection: \\\"/main/baseLocation.collection\\\"\\n"
+  "\"\n"
+  "}\n"
+  ""
+}
