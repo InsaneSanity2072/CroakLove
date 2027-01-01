@@ -1,0 +1,52 @@
+local druid = require("druid.druid")
+
+local function startButtonFunc(self)
+	msg.post("main:/proxy#loader", "start_game")
+end
+
+local function loadButtonFunc(self)
+	print("It doesn't work for now! Sorry!")
+end
+
+local function settingsButtonFunc(self)
+	gui.set_enabled(gui.get_node("startMenu"), false)
+	gui.set_enabled(gui.get_node("settingsMenu"), true)
+end
+
+local function fullscreenButtonFunc(self)
+	defos.toggle_fullscreen()
+end
+
+local function returnButtonFunc(self)
+	gui.set_enabled(gui.get_node("startMenu"), true)
+	gui.set_enabled(gui.get_node("settingsMenu"), false)
+end
+
+local function exitButtonFunc(self)
+	sys.exit(0)
+end
+
+function init(self)
+	START_MENU_URL=msg.url()
+
+	self.druid = druid.new(self) 
+
+	self.startButton = self.druid:new_button("startButton", startButtonFunc)
+	self.loadButton = self.druid:new_button("loadButton", loadButtonFunc)
+	self.settingsButton = self.druid:new_button("settingsButton", settingsButtonFunc)
+	self.exitButton = self.druid:new_button("exitButton", exitButtonFunc)
+
+	self.fullscreenButton = self.druid:new_button("fullscreenButton", fullscreenButtonFunc)
+	self.returnButton = self.druid:new_button("returnButton", returnButtonFunc)
+
+	msg.post(".","acquire_input_focus")
+end
+
+function on_input(self, action_id, action)
+	return self.druid:on_input(action_id, action)
+end
+
+function final(self)
+	msg.post(".","release_input_focus")
+	self.druid:final()
+end

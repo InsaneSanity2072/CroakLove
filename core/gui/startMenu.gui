@@ -1,0 +1,346 @@
+script: "/core/gui/startMenuScript.gui_script"
+fonts {
+  name: "guiText"
+  font: "/art/fonts/guiText.font"
+}
+nodes {
+  position {
+    x: 480.0
+    y: 320.0
+    z: -0.1
+  }
+  size {
+    x: 960.0
+    y: 640.0
+  }
+  color {
+    x: 0.5653112
+    y: 0.78531396
+    z: 0.8355795
+  }
+  type: TYPE_BOX
+  id: "backround"
+  layer: "background"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "startMenu"
+  layer: "buttons"
+  alpha: 0.0
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 480.0
+    y: 440.0
+  }
+  size {
+    x: 400.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "startButton"
+  parent: "startMenu"
+  layer: "buttons"
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.2
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "Start"
+  font: "guiText"
+  id: "text1"
+  parent: "startButton"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 480.0
+    y: 560.0
+  }
+  size {
+    x: 600.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "gameTitle"
+  parent: "startMenu"
+  layer: "buttons"
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  size {
+    x: 400.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.2
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "Croak Love"
+  font: "guiText"
+  id: "text"
+  parent: "gameTitle"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 480.0
+    y: 220.0
+  }
+  size {
+    x: 400.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "settingsButton"
+  parent: "startMenu"
+  layer: "buttons"
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.2
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "Settings"
+  font: "guiText"
+  id: "text2"
+  parent: "settingsButton"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 480.0
+    y: 110.0
+  }
+  size {
+    x: 400.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "exitButton"
+  parent: "startMenu"
+  layer: "buttons"
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.2
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "Exit"
+  font: "guiText"
+  id: "text3"
+  parent: "exitButton"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 480.0
+    y: 330.0
+  }
+  size {
+    x: 400.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "loadButton"
+  parent: "startMenu"
+  layer: "buttons"
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.2
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "Load"
+  font: "guiText"
+  id: "text4"
+  parent: "loadButton"
+  inherit_alpha: true
+}
+nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "settingsMenu"
+  layer: "buttons"
+  inherit_alpha: true
+  alpha: 0.0
+  size_mode: SIZE_MODE_AUTO
+  enabled: false
+}
+nodes {
+  position {
+    x: 480.0
+    y: 500.0
+  }
+  size {
+    x: 600.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "fullscreenButton"
+  parent: "settingsMenu"
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  scale {
+    x: 0.85
+    y: 0.85
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.2
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "Toggle Fullscreen"
+  font: "guiText"
+  id: "text5"
+  parent: "fullscreenButton"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 330.0
+    y: 390.0
+  }
+  size {
+    x: 300.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "musicButton"
+  parent: "settingsMenu"
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.2
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "Music"
+  font: "guiText"
+  id: "text6"
+  parent: "musicButton"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 330.0
+    y: 280.0
+  }
+  size {
+    x: 300.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "soundButton"
+  parent: "settingsMenu"
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.2
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "Sounds"
+  font: "guiText"
+  id: "text7"
+  parent: "soundButton"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 480.0
+    y: 170.0
+  }
+  size {
+    x: 600.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "returnButton"
+  parent: "settingsMenu"
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.2
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "Return to menu"
+  font: "guiText"
+  id: "text8"
+  parent: "returnButton"
+  inherit_alpha: true
+}
+layers {
+  name: "background"
+}
+layers {
+  name: "buttons"
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

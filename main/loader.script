@@ -1,0 +1,22 @@
+local function load_menu(self)
+	msg.post("/proxy#startMenu", "load")
+	msg.post("/proxy#startMenu", "enable")
+end
+local function unload_menu(self)
+	msg.post("/proxy#startMenu","unload")
+end
+local function load_main(self)
+	msg.post("/proxy#baseLevel", "load")
+	msg.post("/proxy#baseLevel", "enable")
+end
+function init(self)
+	print("LOADER URL:", msg.url())
+	msg.post(".", "acquire_input_focus")
+	load_menu(self)
+end
+function on_message(self, message_id, message, sender)
+	if message_id == hash("start_game") then
+		unload_menu(self)
+		load_main(self)
+	end
+end

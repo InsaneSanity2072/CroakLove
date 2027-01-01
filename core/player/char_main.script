@@ -10,11 +10,16 @@ local c_sprite = "#playerSprite"
 
 function init(self)
 	PLAYER_URL = msg.url()
+
+	self.currentDirection = Directions.Down
+	self.moving = false
+
 	msg.post(".", "acquire_input_focus")
+	sprite.play_flipbook(c_sprite, Animations.Idle .. self.currentDirection)
 end
 
 local function defineAnimDir(self, direction)
-	if direction.y >0 then
+	if direction.y > 0 then
 		self.currentDirection = Directions.Up
 
 	elseif direction.y < 0 then
@@ -30,7 +35,9 @@ end
 
 function on_input(self, action_id, action)
 	if not action_id then return end
+
 	local held = not action.released
+
 	if action_id == Hashes.inp_up then
 		self.up = held
 	elseif action_id == Hashes.inp_left then
@@ -43,32 +50,44 @@ function on_input(self, action_id, action)
 end
 
 local function stopMovement(self)
-	self.moving = false 
-	sprite.play_flipbook(c_sprite, Animations.Idle .. self.currentDirection)
-end
-
-local function movementEnd(self)
-	timer.delay(self.MovementDelay, false, stopMovement)
-end
-
-local function move(self, direction, dt)
-	defineAnimDir(self, direction)
-	
-	local pos = go.get_position()
-	local targetPos = pos + direction * self.SPEED * dt
-	go.set_position(targetPos)
-	local rayResult = physics.raycast(pos, targetPos, {Hashes.cg_obstacle})
-	if rayResult == nil then
-		self.moving = true
-		sprite.play_flipbook(c_sprite, Animations.Walk .. self.currentDirection)
-		go.animate(".", "position", go.PLAYBACK_ONCE_FORWARD, targetPos, go.EASING_LINEAR, self.MovementSpeed, 0, movementEnd)
-	else
+	if self.moving then
+		self.moving = false
 		sprite.play_flipbook(c_sprite, Animations.Idle .. self.currentDirection)
 	end
 end
 
+local function move(self, direction, dt)
+	local previousDirection = self.currentDirection
+	defineAnimDir(self, direction)
+
+	local pos = go.get_position()
+	local targetPos = pos + direction * self.SPEED * dt
+
+	local rayResult = physics.raycast(pos, targetPos, {Hashes.cg_obstacle})
+
+	if rayResult == nil then
+		go.set_position(targetPos)
+
+		if not self.moving or previousDirection ~= self.currentDirection then
+			sprite.play_flipbook(c_sprite, Animations.Walk .. self.currentDirection)
+		end
+
+		self.moving = true
+	else
+		if self.moving or previousDirection ~= self.currentDirection then
+			sprite.play_flipbook(c_sprite, Animations.Idle .. self.currentDirection)
+		end
+
+		self.moving = false
+	end
+end
+
 function update(self, dt)
-	if self.stop then return end
+	if self.stop then
+		stopMovement(self)
+		return
+	end
+
 	if self.up then
 		move(self, vmath.vector3(0, 1, 0), dt)
 	elseif self.left then
@@ -77,6 +96,8 @@ function update(self, dt)
 		move(self, vmath.vector3(0, -1, 0), dt)
 	elseif self.right then
 		move(self, vmath.vector3(1, 0, 0), dt)
+	else
+		stopMovement(self)
 	end
 end
 
